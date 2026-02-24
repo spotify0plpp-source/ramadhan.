@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ramadan 1447 H — Jadwal Indonesia</title>
+<script src="https://cdn.jsdelivr.net/npm/adhan@4.4.3/lib/bundles/adhan.umd.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Mulish:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--g:#c9a84c;--gl:#e8c97a;--dk:#090910;--dk3:#181828;--cr:#fdf8ee;--tx:#e8dfc8;--dm:#7a7260;--ac:#4a6fa5;--tl:#2a8c6e;--rs:#c2685a;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--dk);color:var(--tx);font-family:'Mulish',sans-serif;font-weight:300;min-height:100vh;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:radial-gradient(1px 1px at 12% 22%,rgba(201,168,76,.5) 0%,transparent 100%),radial-gradient(1px 1px at 78% 7%,rgba(255,255,255,.3) 0%,transparent 100%),radial-gradient(1px 1px at 43% 58%,rgba(201,168,76,.25) 0%,transparent 100%),radial-gradient(1px 1px at 5% 82%,rgba(255,255,255,.2) 0%,transparent 100%),radial-gradient(1px 1px at 91% 66%,rgba(201,168,76,.3) 0%,transparent 100%),radial-gradient(2px 2px at 30% 16%,rgba(255,255,255,.18) 0%,transparent 100%),radial-gradient(1px 1px at 63% 37%,rgba(201,168,76,.22) 0%,transparent 100%),radial-gradient(1px 1px at 54% 93%,rgba(255,255,255,.15) 0%,transparent 100%),radial-gradient(1px 1px at 20% 75%,rgba(201,168,76,.2) 0%,transparent 100%),radial-gradient(1px 1px at 96% 28%,rgba(255,255,255,.18) 0%,transparent 100%);}
+.moon{position:fixed;top:-55px;right:-35px;width:210px;height:210px;border-radius:50%;box-shadow:inset -38px -9px 0 var(--g);opacity:.09;pointer-events:none;z-index:0;}
+.wrap{max-width:920px;margin:0 auto;padding:0 18px 80px;position:relative;z-index:1;}
+header{text-align:center;padding:52px 18px 32px;}
+.at{font-size:clamp(2.4rem,8vw,5rem);font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--g);letter-spacing:.06em;line-height:1;margin-bottom:5px;text-shadow:0 0 80px rgba(201,168,76,.35);animation:fD 1s ease both;}
+.sub{font-size:.74rem;letter-spacing:.45em;text-transform:uppercase;color:var(--dm);animation:fD 1s .2s ease both;}
+.badge{display:inline-block;border:1px solid rgba(201,168,76,.3);padding:4px 20px;font-size:.7rem;letter-spacing:.3em;color:var(--gl);margin-top:10px;animation:fD 1s .4s ease both;}
+@keyframes fD{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:none}}
+@keyframes fU{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.22)}100%{transform:scale(1)}}
+@keyframes pulse{0%,100%{box-shadow:0 0 6px rgba(201,168,76,.5)}50%{box-shadow:0 0 20px rgba(201,168,76,.9)}}
+
+/* AUDIO */
+.abar{background:rgba(255,255,255,.025);border:1px solid rgba(201,168,76,.2);border-radius:2px;padding:14px 20px;margin-bottom:20px;display:flex;align-items:flex-start;gap:14px;flex-wrap:wrap;animation:fD 1s .3s ease both;opacity:0;}
+.aleft{flex:1;min-width:200px;}
+.albl{font-size:.67rem;letter-spacing:.3em;text-transform:uppercase;color:var(--dm);margin-bottom:10px;}
+.spills{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;}
+.sp{padding:5px 13px;border:1px solid rgba(201,168,76,.2);border-radius:20px;font-size:.65rem;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;color:var(--dm);background:transparent;font-family:'Mulish',sans-serif;transition:all .2s;}
+.sp.on{background:rgba(201,168,76,.15);color:var(--g);border-color:var(--g);}
+.aright{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:4px;}
+.abtn{background:rgba(201,168,76,.14);border:1px solid rgba(201,168,76,.35);color:var(--gl);padding:8px 20px;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;border-radius:2px;font-family:'Mulish',sans-serif;transition:all .2s;white-space:nowrap;}
+.abtn:hover{background:rgba(201,168,76,.3);}
+.abtn.on{background:rgba(201,168,76,.22);color:var(--g);}
+.vrow{display:flex;align-items:center;gap:7px;}
+.vlbl{font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--dm);}
+input[type=range]{-webkit-appearance:none;width:85px;height:3px;background:rgba(201,168,76,.2);border-radius:3px;outline:none;cursor:pointer;}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;border-radius:50%;background:var(--g);cursor:pointer;}
+.aind{width:8px;height:8px;border-radius:50%;background:var(--dm);transition:all .4s;flex-shrink:0;}
+.aind.on{background:var(--g);box-shadow:0 0 8px rgba(201,168,76,.7);animation:pulse 2s ease-in-out infinite;}
+
+/* CLOCK */
+.clk{text-align:center;margin:0 0 24px;animation:fD 1s .5s ease both;opacity:0;}
+.ctm{font-family:'Cormorant Garamond',serif;font-size:clamp(2.5rem,9vw,4.6rem);color:var(--cr);letter-spacing:.05em;line-height:1;}
+.cdt{font-size:.74rem;letter-spacing:.25em;color:var(--dm);margin-top:3px;}
+
+/* SELECTOR */
+.sc{background:rgba(255,255,255,.03);border:1px solid rgba(201,168,76,.14);border-radius:2px;padding:20px;margin-bottom:22px;animation:fD 1s .6s ease both;opacity:0;}
+.sl{font-size:.66rem;letter-spacing:.35em;text-transform:uppercase;color:var(--dm);margin-bottom:9px;}
+.sr{display:flex;gap:10px;flex-wrap:wrap;}
+select{flex:1;min-width:180px;background:rgba(255,255,255,.05);border:1px solid rgba(201,168,76,.24);color:var(--tx);padding:9px 34px 9px 13px;font-family:'Mulish',sans-serif;font-size:.86rem;border-radius:2px;cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23c9a84c' stroke-width='1.5' stroke-linecap='round' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;transition:border-color .2s;}
+select:focus{outline:none;border-color:var(--g);}
+select option{background:var(--dk3);}
+.mb{display:inline-flex;align-items:center;gap:5px;margin-top:8px;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--dm);}
+.mb em{color:var(--gl);font-style:normal;}
+
+/* SCHEDULE */
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px;}
+@media(max-width:540px){.sg{grid-template-columns:1fr;}}
+.tc{background:rgba(255,255,255,.03);border:1px solid rgba(201,168,76,.14);padding:24px 20px;border-radius:2px;position:relative;overflow:hidden;transition:border-color .3s,transform .2s;}
+.tc:hover{border-color:rgba(201,168,76,.38);transform:translateY(-2px);}
+.tc::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;}
+.tc.ift::before{background:linear-gradient(to right,var(--g),transparent);}
+.tc.sah::before{background:linear-gradient(to right,var(--ac),transparent);}
+.ci{font-size:1.6rem;margin-bottom:7px;}
+.cl{font-size:.66rem;letter-spacing:.33em;text-transform:uppercase;color:var(--dm);margin-bottom:4px;}
+.ct{font-family:'Cormorant Garamond',serif;font-size:clamp(1.9rem,6vw,2.9rem);color:var(--gl);line-height:1;}
+.ct.bl{color:#7aa7d4;}
+.cn{font-size:.68rem;color:var(--dm);margin-top:6px;}
+
+/* COUNTDOWN */
+.cdb{background:rgba(255,255,255,.03);border:1px solid rgba(201,168,76,.14);padding:14px 20px;border-radius:2px;margin-bottom:22px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+.cdl{font-size:.66rem;letter-spacing:.28em;text-transform:uppercase;color:var(--dm);flex:1;min-width:100px;}
+.cdt2{font-family:'Cormorant Garamond',serif;font-size:1.85rem;color:var(--g);}
+.cde{font-size:.74rem;color:var(--dm);letter-spacing:.08em;}
+
+/* PROGRESS */
+.pg{background:rgba(255,255,255,.03);border:1px solid rgba(201,168,76,.14);padding:20px;border-radius:2px;margin-bottom:22px;}
+.pbw{background:rgba(255,255,255,.06);height:3px;border-radius:3px;margin:12px 0 7px;overflow:hidden;}
+.pbf{height:100%;background:linear-gradient(to right,var(--g),var(--gl));border-radius:3px;transition:width 1.3s ease;}
+.pi{display:flex;justify-content:space-between;font-size:.7rem;color:var(--dm);}
+
+/* TABS */
+.tabs{display:flex;border-bottom:1px solid rgba(201,168,76,.14);margin-bottom:18px;overflow-x:auto;scrollbar-width:none;}
+.tabs::-webkit-scrollbar{display:none;}
+.tb{background:none;border:none;color:var(--dm);padding:10px 14px;font-family:'Mulish',sans-serif;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;border-bottom:2px solid transparent;transition:all .2s;white-space:nowrap;flex-shrink:0;}
+.tb:hover{color:var(--tx);}
+.tb.on{color:var(--g);border-bottom-color:var(--g);}
+.tab{display:none;}
+.tab.on{display:block;animation:fU .3s ease both;}
+
+/* PRAYER TABLE */
+.pt{width:100%;border-collapse:collapse;margin-bottom:20px;}
+.pt th{font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:var(--dm);padding:8px 13px;text-align:left;border-bottom:1px solid rgba(201,168,76,.1);}
+.pt td{padding:12px 13px;border-bottom:1px solid rgba(255,255,255,.04);font-size:.88rem;}
+.pt tr:hover td{background:rgba(255,255,255,.02);}
+.ptm{font-family:'Cormorant Garamond',serif;font-size:1.22rem;color:var(--gl);}
+.par{color:var(--dm);font-size:.76rem;}
+.ar td{background:rgba(201,168,76,.05) !important;}
+.ar .pn{color:var(--g);font-weight:600;}
+.abg{display:inline-block;background:rgba(201,168,76,.14);color:var(--g);font-size:.56rem;letter-spacing:.2em;padding:2px 8px;border-radius:20px;text-transform:uppercase;margin-left:6px;}
+
+/* EID */
+.ec{background:rgba(255,255,255,.03);border:1px solid rgba(201,168,76,.18);padding:26px;border-radius:2px;position:relative;overflow:hidden;margin-bottom:20px;}
+.ec::after{content:'☽';position:absolute;right:18px;top:50%;transform:translateY(-50%);font-size:5rem;opacity:.04;pointer-events:none;}
+.eg{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:20px;margin-top:18px;}
+.el{font-size:.62rem;letter-spacing:.28em;text-transform:uppercase;color:var(--dm);margin-bottom:4px;}
+.ev{font-family:'Cormorant Garamond',serif;font-size:1.65rem;color:var(--gl);line-height:1.2;}
+.es{font-size:.7rem;color:var(--dm);margin-top:3px;}
+.ecd{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,7vw,3.4rem);color:var(--g);text-align:center;margin-top:20px;text-shadow:0 0 40px rgba(201,168,76,.2);}
+.ecl{text-align:center;font-size:.66rem;letter-spacing:.35em;text-transform:uppercase;color:var(--dm);margin-top:3px;}
+
+/* NOTE */
+.nt{background:rgba(201,168,76,.05);border-left:2px solid rgba(201,168,76,.28);padding:10px 14px;font-size:.74rem;color:var(--dm);line-height:1.65;margin-bottom:16px;border-radius:0 2px 2px 0;}
+
+/* TASBIH */
+.tsec{background:rgba(255,255,255,.03);border:1px solid rgba(201,168,76,.16);border-radius:2px;padding:26px;margin-bottom:20px;}
+.tsel{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin-bottom:18px;}
+.tp{padding:6px 14px;border:1px solid rgba(201,168,76,.2);border-radius:20px;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;color:var(--dm);background:transparent;font-family:'Mulish',sans-serif;transition:all .2s;}
+.tp.on{background:rgba(201,168,76,.15);color:var(--g);border-color:var(--g);}
+.ta{text-align:center;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.9rem;color:var(--gl);margin:3px 0;}
+.tm{text-align:center;font-size:.78rem;color:var(--dm);margin-bottom:16px;letter-spacing:.05em;}
+.tbig{font-family:'Cormorant Garamond',serif;font-size:clamp(4rem,14vw,6rem);color:var(--g);text-align:center;line-height:1;text-shadow:0 0 50px rgba(201,168,76,.25);}
+.tbig.pop{animation:pop .22s ease;}
+.bw{display:flex;justify-content:center;flex-wrap:wrap;gap:5px;margin:16px 0 8px;min-height:48px;}
+.bd{width:18px;height:18px;border-radius:50%;background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.22);flex-shrink:0;transition:all .2s;}
+.bd.lit{background:radial-gradient(circle at 35% 35%,var(--gl),var(--g));border-color:var(--gl);box-shadow:0 0 9px rgba(201,168,76,.42);}
+.bd.mk{width:22px;height:22px;border-style:dashed;border-color:rgba(201,168,76,.42);}
+.bd.mk.lit{border-style:solid;box-shadow:0 0 12px rgba(201,168,76,.52);}
+.ts{text-align:center;font-size:.7rem;letter-spacing:.2em;color:var(--dm);margin:5px 0 12px;}
+.ts span{color:var(--gl);font-family:'Cormorant Garamond',serif;font-size:1rem;}
+.tc2{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;}
+.btap{background:linear-gradient(135deg,rgba(201,168,76,.22),rgba(201,168,76,.06));border:1px solid rgba(201,168,76,.42);color:var(--gl);padding:17px 42px;font-family:'Mulish',sans-serif;font-size:.86rem;letter-spacing:.22em;text-transform:uppercase;cursor:pointer;border-radius:2px;transition:all .15s;user-select:none;-webkit-user-select:none;}
+.btap:hover{background:rgba(201,168,76,.3);}
+.btap:active{transform:scale(.95);}
+.bs{background:rgba(255,255,255,.04);border:1px solid rgba(201,168,76,.2);color:var(--dm);padding:9px 16px;font-family:'Mulish',sans-serif;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;border-radius:2px;transition:all .15s;}
+.bs:hover{color:var(--g);border-color:rgba(201,168,76,.4);}
+
+/* NIAT */
+.ng{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px;margin-bottom:20px;}
+.nc{background:rgba(255,255,255,.03);border:1px solid rgba(201,168,76,.14);border-radius:2px;padding:24px;position:relative;overflow:hidden;}
+.nc::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;}
+.n1::before{background:linear-gradient(to right,var(--ac),transparent);}
+.n2::before{background:linear-gradient(to right,var(--g),transparent);}
+.n3::before{background:linear-gradient(to right,var(--tl),transparent);}
+.n4::before{background:linear-gradient(to right,var(--rs),transparent);}
+.nl{font-size:.64rem;letter-spacing:.33em;text-transform:uppercase;color:var(--dm);margin-bottom:12px;}
+.nar{font-size:1.18rem;text-align:right;line-height:2.3;direction:rtl;color:var(--cr);font-family:'Cormorant Garamond',serif;margin-bottom:12px;border-bottom:1px solid rgba(201,168,76,.1);padding-bottom:10px;}
+.nlat{font-style:italic;font-size:.82rem;color:var(--gl);line-height:1.75;margin-bottom:9px;}
+.nm{font-size:.76rem;color:var(--dm);line-height:1.65;}
+.na{display:flex;gap:7px;margin-top:12px;flex-wrap:wrap;}
+
+/* GREETING */
+.gg{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:14px;margin-bottom:20px;}
+.grc{border-radius:3px;padding:24px 20px;position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s;min-height:148px;display:flex;flex-direction:column;justify-content:space-between;}
+.grc:hover{transform:translateY(-4px);box-shadow:0 14px 36px rgba(0,0,0,.4);}
+.g1{background:linear-gradient(135deg,#18120a,#251a07);border:1px solid rgba(201,168,76,.28);}
+.g2{background:linear-gradient(135deg,#071a12,#0d2a1e);border:1px solid rgba(42,140,110,.32);}
+.g3{background:linear-gradient(135deg,#0d1220,#121c35);border:1px solid rgba(74,111,165,.32);}
+.g4{background:linear-gradient(135deg,#1a0d12,#2a1218);border:1px solid rgba(194,104,90,.28);}
+.g5{background:linear-gradient(135deg,#0e1218,#141c2a);border:1px solid rgba(120,120,180,.28);}
+.g6{background:linear-gradient(135deg,#101a12,#152216);border:1px solid rgba(60,140,80,.28);}
+.gtt{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.25rem;color:var(--gl);margin-bottom:7px;line-height:1.3;}
+.g2 .gtt{color:#7dd4b3;}.g3 .gtt{color:#9ab8e0;}.g4 .gtt{color:#e0a09a;}.g5 .gtt{color:#b0b0e0;}.g6 .gtt{color:#90d4a0;}
+.gb{font-size:.76rem;color:var(--dm);line-height:1.65;flex:1;margin:4px 0 10px;}
+.gtag{font-size:.56rem;letter-spacing:.28em;text-transform:uppercase;opacity:.58;margin-bottom:5px;display:block;}
+.gcpy{display:inline-block;font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;padding:5px 13px;border-radius:20px;border:1px solid currentColor;cursor:pointer;transition:all .2s;width:fit-content;background:transparent;color:var(--g);font-family:'Mulish',sans-serif;}
+.g2 .gcpy{color:#7dd4b3;}.g3 .gcpy{color:#9ab8e0;}.g4 .gcpy{color:#e0a09a;}.g5 .gcpy{color:#b0b0e0;}.g6 .gcpy{color:#90d4a0;}
+.gcpy:hover{background:rgba(255,255,255,.08);}
+.gcu{background:rgba(255,255,255,.03);border:1px solid rgba(201,168,76,.14);border-radius:2px;padding:20px;margin-bottom:20px;}
+.gcu textarea{width:100%;background:rgba(255,255,255,.04);border:1px solid rgba(201,168,76,.2);color:var(--tx);padding:11px;font-family:'Mulish',sans-serif;font-size:.83rem;line-height:1.65;border-radius:2px;resize:vertical;min-height:85px;margin:9px 0;}
+.gcu textarea:focus{outline:none;border-color:var(--g);}
+.ig{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:12px;margin-bottom:16px;}
+
+/* TOAST */
+.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(20px);background:rgba(9,9,16,.95);border:1px solid rgba(201,168,76,.4);color:var(--gl);padding:9px 22px;border-radius:30px;font-size:.76rem;letter-spacing:.12em;opacity:0;pointer-events:none;transition:all .3s;z-index:999;backdrop-filter:blur(12px);white-space:nowrap;}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+footer{text-align:center;padding:38px 18px;color:var(--dm);font-size:.7rem;letter-spacing:.14em;border-top:1px solid rgba(201,168,76,.07);margin-top:38px;}
+kbd{background:rgba(255,255,255,.08);padding:1px 7px;border-radius:3px;font-size:.85em;}
+</style>
+</head>
+<body>
+<div class="moon"></div>
+<div class="toast" id="toast"></div>
+<header>
+  <div class="at">رمضان</div>
+  <div class="sub">Panduan Ramadan Lengkap Indonesia</div>
+  <div class="badge">1447 H · 2026 M</div>
+</header>
+<div class="wrap">
+
+<div class="abar">
+  <div class="aleft">
+    <div class="albl">🎵 Musik Latar Ramadan — Generatif &amp; Akustik</div>
+    <div class="spills" id="spills"></div>
+  </div>
+  <div class="aright">
+    <div class="aind" id="aind"></div>
+    <div class="vrow"><span class="vlbl">Vol</span><input type="range" id="vol" min="0" max="100" value="38" oninput="setVol(this.value)"></div>
+    <button class="abtn" id="abtn" onclick="toggleAudio()">▶ Putar</button>
+  </div>
+</div>
+
+<div class="clk"><div class="ctm" id="ctm">--:--:--</div><div class="cdt" id="cdt"></div></div>
+
+<div class="sc">
+  <div class="sl">Pilih Provinsi</div>
+  <div class="sr"><select id="ps" onchange="onProv()"><option value="">-- Pilih Provinsi --</option></select></div>
+  <div class="mb">Metode <em>Kemenag RI</em> &nbsp;·&nbsp; Fajr 20° · Isha 18° · Asar Syafi'i &nbsp;·&nbsp; <em>Adhan.js</em></div>
+</div>
+
+<div class="pg" id="pgd" style="display:none">
+  <div style="display:flex;justify-content:space-between;align-items:center">
+    <span style="font-size:.66rem;letter-spacing:.3em;text-transform:uppercase;color:var(--dm)">Progres Ramadan 1447 H</span>
+    <span style="font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--g)" id="pday">Hari --</span>
+  </div>
+  <div class="pbw"><div class="pbf" id="pbf" style="width:0%"></div></div>
+  <div class="pi"><span>1 Ramadan</span><span id="ppct">0%</span><span>30 Ramadan</span></div>
+</div>
+
+<div id="main" style="display:none">
+  <div class="sg">
+    <div class="tc ift"><div class="ci">🌅</div><div class="cl">Buka Puasa / Maghrib</div><div class="ct" id="itm">--:--</div><div class="cn" id="itn"></div></div>
+    <div class="tc sah"><div class="ci">🌙</div><div class="cl">Sahur / Imsak</div><div class="ct bl" id="stm">--:--</div><div class="cn">Batas sahur (10 mnt sebelum Subuh)</div></div>
+  </div>
+  <div class="cdb">
+    <div><div class="cdl" id="cdl">Menghitung...</div><div class="cde" id="cde"></div></div>
+    <div class="cdt2" id="cdt2">--:--:--</div>
+  </div>
+
+  <div class="tabs">
+    <button class="tb on" onclick="showTab('prayer',this)">Jadwal Sholat</button>
+    <button class="tb" onclick="showTab('tasbih',this)">📿 Tasbih</button>
+    <button class="tb" onclick="showTab('niat',this)">🤲 Niat</button>
+    <button class="tb" onclick="showTab('greeting',this)">💌 Ucapan</button>
+    <button class="tb" onclick="showTab('eid',this)">🌙 Idul Fitri</button>
+    <button class="tb" onclick="showTab('info',this)">ℹ️ Info</button>
+  </div>
+
+  <div class="tab on" id="tab-prayer">
+    <table class="pt"><thead><tr><th>Waktu Sholat</th><th></th><th>Pukul</th></tr></thead><tbody id="ptb"></tbody></table>
+    <div class="nt">✅ Dihitung menggunakan <strong>Adhan.js</strong> — algoritma astronomi Jean Meeus. Metode: <strong>Kemenag RI</strong> (Fajr 20°, Isha 18°, Asar Syafi'i). Imsak = Fajr − 10 menit.</div>
+  </div>
+
+  <div class="tab" id="tab-tasbih">
+    <div class="tsec">
+      <div class="sl" style="text-align:center;margin-bottom:12px">Pilih Dzikir</div>
+      <div class="tsel" id="tsel"></div>
+      <div class="ta" id="ta"></div>
+      <div class="tm" id="tm"></div>
+      <div class="tbig" id="tc">0</div>
+      <div class="bw" id="bw"></div>
+      <div class="ts">Putaran ke-<span id="tr">1</span> &nbsp;·&nbsp; Total: <span id="tt">0</span> kali</div>
+      <div class="tc2">
+        <button class="btap" onclick="tTap()">● Dzikir</button>
+        <button class="bs" onclick="tReset()">Reset Putaran</button>
+        <button class="bs" onclick="tResetAll()">Reset Semua</button>
+      </div>
+      <div class="nt" style="margin-top:16px;margin-bottom:0">💡 Klik "Dzikir" atau tekan <kbd>Spasi</kbd>. Setiap 33 hitungan berganti putaran. Saat musik aktif, tiap dzikir menghasilkan bunyi petikan oud kecil.</div>
+    </div>
+  </div>
+
+  <div class="tab" id="tab-niat">
+    <div class="ng">
+      <div class="nc n1">
+        <div class="nl">🌙 Niat Puasa Ramadan (Saat Sahur)</div>
+        <div class="nar">نَوَيْتُ الصَّوْمَ لِغَدٍ عَنْ أَدَاءِ فَرْضِ شَهْرِ رَمَضَانَ هَذِهِ السَّنَةِ لِلَّهِ تَعَالَى</div>
+        <div class="nlat">"Nawaitu shauma ghadin 'an adaa'i fardhi syahri Ramadhana hadzihis sanati lillahi ta'ala."</div>
+        <div class="nm">Artinya: "Aku berniat puasa esok hari untuk menunaikan kewajiban puasa bulan Ramadan tahun ini karena Allah Ta'ala."</div>
+        <div class="na">
+          <button class="bs" onclick="cp('\u0646\u064e\u0648\u064e\u064a\u0652\u062a\u064f \u0627\u0644\u0635\u0651\u064e\u0648\u0652\u0645\u064e \u0644\u0650\u063a\u064e\u062f\u064d \u0639\u064e\u0646\u0652 \u0623\u064e\u062f\u064e\u0627\u0621\u0650 \u0641\u064e\u0631\u0652\u0636\u0650 \u0634\u064e\u0647\u0652\u0631\u0650 \u0631\u064e\u0645\u064e\u0636\u064e\u0627\u0646\u064e \u0647\u064e\u0630\u0650\u0647\u0650 \u0627\u0644\u0633\u0651\u064e\u0646\u064e\u0629\u0650 \u0644\u0650\u0644\u0644\u0651\u0647\u0650 \u062a\u064e\u0639\u064e\u0627\u0644\u064e\u0649')">Salin Arab</button>
+          <button class="bs" onclick="cp('Nawaitu shauma ghadin an adaai fardhi syahri Ramadhana hadzihis sanati lillahi taala.')">Salin Latin</button>
+        </div>
+      </div>
+      <div class="nc n2">
+        <div class="nl">🌅 Doa Buka Puasa (Iftar)</div>
+        <div class="nar">اللَّهُمَّ لَكَ صُمْتُ وَبِكَ آمَنْتُ وَعَلَى رِزْقِكَ أَفْطَرْتُ</div>
+        <div class="nlat">"Allahumma laka shumtu wa bika aamantu wa 'alaa rizqika afthartu."</div>
+        <div class="nm">Artinya: "Ya Allah, untuk-Mu aku berpuasa, kepada-Mu aku beriman, dan dengan rezeki-Mu aku berbuka."</div>
+        <div class="na">
+          <button class="bs" onclick="cp('\u0627\u0644\u0644\u0651\u064e\u0647\u064f\u0645\u0651\u064e \u0644\u064e\u0643\u064e \u0635\u064f\u0645\u0652\u062a\u064f \u0648\u064e\u0628\u0650\u0643\u064e \u0622\u0645\u064e\u0646\u0652\u062a\u064f \u0648\u064e\u0639\u064e\u0644\u064e\u0649 \u0631\u0650\u0632\u0652\u0642\u0650\u0643\u064e \u0623\u064e\u0641\u0652\u0637\u064e\u0631\u0652\u062a\u064f')">Salin Arab</button>
+          <button class="bs" onclick="cp('Allahumma laka shumtu wa bika aamantu wa alaa rizqika afthartu.')">Salin Latin</button>
+        </div>
+      </div>
+      <div class="nc n3" style="border-color:rgba(42,140,110,.2)">
+        <div class="nl" style="color:rgba(80,180,140,.7)">🕌 Niat Sholat Tarawih (Makmum)</div>
+        <div class="nar">أُصَلِّي سُنَّةَ التَّرَاوِيحِ رَكْعَتَيْنِ مُسْتَقْبِلَ الْقِبْلَةِ مَأْمُومًا لِلَّهِ تَعَالَى</div>
+        <div class="nlat">"Ushalli sunnatat Tarawihii rak'ataini mustaqbilal qiblati ma'muman lillahi ta'ala."</div>
+        <div class="nm">Artinya: "Aku berniat sholat sunnah Tarawih dua rakaat menghadap kiblat sebagai makmum karena Allah Ta'ala."</div>
+        <div class="na"><button class="bs" onclick="cp('Ushalli sunnatat Tarawihii rakataini mustaqbilal qiblati maamuman lillahi taala.')">Salin Latin</button></div>
+      </div>
+      <div class="nc n4" style="border-color:rgba(194,104,90,.2)">
+        <div class="nl" style="color:rgba(220,130,120,.7)">⭐ Niat Sholat Witir (Makmum)</div>
+        <div class="nar">أُصَلِّي سُنَّةَ الْوِتْرِ رَكْعَةً مُسْتَقْبِلَ الْقِبْلَةِ مَأْمُومًا لِلَّهِ تَعَالَى</div>
+        <div class="nlat">"Ushalli sunnatal witri rak'atan mustaqbilal qiblati ma'muman lillahi ta'ala."</div>
+        <div class="nm">Artinya: "Aku berniat sholat sunnah witir satu rakaat menghadap kiblat sebagai makmum karena Allah Ta'ala."</div>
+        <div class="na"><button class="bs" onclick="cp('Ushalli sunnatal witri rakatan mustaqbilal qiblati maamuman lillahi taala.')">Salin Latin</button></div>
+      </div>
+    </div>
+    <div class="nt">📖 Niat diucapkan dalam hati sebelum memulai ibadah.</div>
+  </div>
+
+  <div class="tab" id="tab-greeting">
+    <div class="gg">
+      <div class="grc g1"><div><span class="gtag" style="color:var(--g)">🌙 Ucapan Ramadan</span><div class="gtt">Marhaban Ya Ramadan</div><div class="gb">Selamat menunaikan ibadah puasa Ramadan 1447 H. Semoga Allah SWT menerima amal ibadah kita, mengampuni segala dosa, dan melimpahkan keberkahan. Marhaban Ya Ramadan! 🌙✨</div></div><button class="gcpy" onclick="cpCard(this,'Marhaban Ya Ramadan! 🌙\n\nSelamat menunaikan ibadah puasa Ramadan 1447 H. Semoga Allah SWT menerima amal ibadah kita, mengampuni segala dosa, dan melimpahkan keberkahan. ✨')">Salin</button></div>
+      <div class="grc g2"><div><span class="gtag" style="color:#7dd4b3">🤲 Penuh Doa</span><div class="gtt">Selamat Berpuasa</div><div class="gb">Di bulan suci penuh berkah ini, semoga puasa kita diterima Allah, hati semakin bersih, dan kedekatan dengan-Nya semakin erat. Semoga menjadi puasa yang mabrur 🤲</div></div><button class="gcpy" onclick="cpCard(this,'Selamat Berpuasa! 🤲\n\nDi bulan suci penuh berkah ini, semoga puasa kita diterima Allah, hati semakin bersih. Semoga menjadi puasa yang mabrur.')">Salin</button></div>
+      <div class="grc g3"><div><span class="gtag" style="color:#9ab8e0">✨ Inspiratif</span><div class="gtt">Jadikan Bermakna</div><div class="gb">Ramadan bukan sekadar menahan lapar, tapi melatih jiwa meraih ketakwaan sejati. Semoga setiap detik penuh makna dan setiap doa dikabulkan ✨</div></div><button class="gcpy" onclick="cpCard(this,'Jadikan Ramadan Bermakna! ✨\n\nRamadan bukan sekadar menahan lapar, tapi melatih jiwa meraih ketakwaan sejati. Semoga setiap detik penuh makna dan setiap doa dikabulkan.')">Salin</button></div>
+      <div class="grc g4"><div><span class="gtag" style="color:#e0a09a">💝 Keluarga</span><div class="gtt">Untuk Tersayang</div><div class="gb">Selamat menyambut Ramadan 1447 H kepada orang-orang terkasih. Semoga kebersamaan kita jadi kenangan indah. Mohon maaf lahir batin 💝</div></div><button class="gcpy" onclick="cpCard(this,'Untuk Orang Tersayang 💝\n\nSelamat menyambut Ramadan 1447 H. Semoga kebersamaan kita jadi kenangan indah. Mohon maaf lahir dan batin.')">Salin</button></div>
+      <div class="grc g5"><div><span class="gtag" style="color:#b0b0e0">🕌 Formal</span><div class="gtt">Ramadan Karim</div><div class="gb">Dengan penuh syukur menyambut Ramadan Al-Mubarak 1447 H, kami ucapkan Selamat Menunaikan Ibadah Puasa. Semoga diridhoi Allah SWT. Ramadan Karim 🕌</div></div><button class="gcpy" onclick="cpCard(this,'Ramadan Karim! 🕌\n\nDengan penuh syukur menyambut Ramadan Al-Mubarak 1447 H, kami ucapkan Selamat Menunaikan Ibadah Puasa. Semoga diridhoi Allah SWT.')">Salin</button></div>
+      <div class="grc g6"><div><span class="gtag" style="color:#90d4a0">🌟 Singkat & Hangat</span><div class="gtt">Sepenuh Hati</div><div class="gb">Ramadan tiba membawa cahaya. Semoga hati terang, langkah ringan, ibadah diterima. Selamat berpuasa — semoga Ramadan 1447 H menjadi yang terbaik 🌟</div></div><button class="gcpy" onclick="cpCard(this,'Sepenuh Hati 🌟\n\nRamadan tiba membawa cahaya. Semoga hati terang, langkah ringan, ibadah diterima. Selamat berpuasa — semoga Ramadan 1447 H menjadi yang terbaik.')">Salin</button></div>
+    </div>
+    <div class="gcu">
+      <div class="sl">✍️ Tulis Ucapan Sendiri</div>
+      <textarea id="custG" placeholder="Tulis ucapanmu...">Assalamu'alaikum,
+
+Selamat menyambut bulan suci Ramadan 1447 H. Semoga ibadah kita diterima Allah SWT. Mohon maaf lahir dan batin 🌙</textarea>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="bs" onclick="cpCust()">Salin Ucapan</button><button class="bs" onclick="document.getElementById('custG').value=''">Hapus</button></div>
+    </div>
+  </div>
+
+  <div class="tab" id="tab-eid">
+    <div class="ec">
+      <div style="font-size:.66rem;letter-spacing:.3em;text-transform:uppercase;color:var(--dm)">Perhitungan Idul Fitri 1447 H</div>
+      <div class="eg" id="eg"></div>
+      <div class="ecd" id="ecd"></div>
+      <div class="ecl" id="ecl"></div>
+    </div>
+    <div class="nt">📅 Idul Fitri 1447 H diperkirakan <strong>20 atau 21 Maret 2026</strong> tergantung rukyat hilal. Konjungsi bulan: <strong>~19 Maret 2026</strong>. Penetapan resmi melalui sidang isbat Kemenag RI.</div>
+  </div>
+
+  <div class="tab" id="tab-info">
+    <div class="ig">
+      <div class="tc" style="border-color:rgba(201,168,76,.2)"><div class="cl">Awal Ramadan 1447 H</div><div style="font-family:'Cormorant Garamond',serif;font-size:1.45rem;color:var(--gl)">~18 Februari 2026</div><div class="cn">Estimasi — tunggu sidang isbat Kemenag RI</div></div>
+      <div class="tc" style="border-color:rgba(201,168,76,.2)"><div class="cl">Durasi Ramadan</div><div style="font-family:'Cormorant Garamond',serif;font-size:1.45rem;color:var(--gl)">29 atau 30 Hari</div><div class="cn">Tergantung penampakan hilal akhir</div></div>
+      <div class="tc" style="border-color:rgba(201,168,76,.2)"><div class="cl">Lailatul Qadar</div><div style="font-family:'Cormorant Garamond',serif;font-size:1.45rem;color:var(--gl)">Malam Ganjil</div><div class="cn">10 malam terakhir: 21, 23, 25, 27, 29 Ramadan</div></div>
+      <div class="tc" style="border-color:rgba(201,168,76,.2)"><div class="cl">Idul Adha 1447 H</div><div style="font-family:'Cormorant Garamond',serif;font-size:1.45rem;color:var(--gl)">~28 Mei 2026</div><div class="cn">10 Dzulhijjah 1447 H (perkiraan)</div></div>
+    </div>
+    <div class="nt" style="line-height:1.8">🌙 <strong>Keutamaan Ramadan:</strong> Pintu surga dibuka, pintu neraka ditutup, setan dibelenggu. Pahala dilipatgandakan. Perbanyak tarawih, tilawah, sedekah, i'tikaf, dan doa — terutama di 10 malam terakhir. Lailatul Qadar lebih mulia dari seribu bulan (QS. Al-Qadr: 3).</div>
+  </div>
+</div>
+</div>
+
+<footer>
+  رمضان مبارك · Ramadan Mubarak 1447 H · 2026<br>
+  <span style="opacity:.4;font-size:.62rem;margin-top:4px;display:block">Waktu akurat via Adhan.js · Metode Kemenag RI · Musik generatif via Web Audio API (Maqam + Reverb)</span>
+</footer>
+
+<script>
+// ═══ PROVINCES ═══
+const PROVS=[
+  {n:"Aceh",lat:4.695135,lng:96.749397,utc:7},{n:"Sumatera Utara",lat:2.115355,lng:99.545097,utc:7},
+  {n:"Sumatera Barat",lat:-0.73994,lng:100.800005,utc:7},{n:"Riau",lat:0.293347,lng:101.706829,utc:7},
+  {n:"Kepulauan Riau",lat:3.945651,lng:108.142867,utc:7},{n:"Jambi",lat:-1.485183,lng:102.438058,utc:7},
+  {n:"Sumatera Selatan",lat:-3.319437,lng:103.914399,utc:7},{n:"Kepulauan Bangka Belitung",lat:-2.741051,lng:106.440587,utc:7},
+  {n:"Bengkulu",lat:-3.577847,lng:102.346388,utc:7},{n:"Lampung",lat:-4.558585,lng:105.406808,utc:7},
+  {n:"Banten",lat:-6.405817,lng:106.064018,utc:7},{n:"DKI Jakarta",lat:-6.208763,lng:106.845599,utc:7},
+  {n:"Jawa Barat",lat:-6.917464,lng:107.619123,utc:7},{n:"Jawa Tengah",lat:-7.150975,lng:110.140259,utc:7},
+  {n:"DI Yogyakarta",lat:-7.79558,lng:110.36949,utc:7},{n:"Jawa Timur",lat:-7.536064,lng:112.238402,utc:7},
+  {n:"Kalimantan Barat",lat:-0.278781,lng:111.475285,utc:7},{n:"Kalimantan Tengah",lat:-1.681488,lng:113.382355,utc:7},
+  {n:"Kalimantan Selatan",lat:-3.092642,lng:115.283759,utc:8},{n:"Kalimantan Timur",lat:1.64063,lng:116.41945,utc:8},
+  {n:"Kalimantan Utara",lat:3.073093,lng:116.041319,utc:8},{n:"Sulawesi Utara",lat:0.624693,lng:123.975002,utc:8},
+  {n:"Gorontalo",lat:0.699937,lng:122.446724,utc:8},{n:"Sulawesi Tengah",lat:-1.430025,lng:121.445618,utc:8},
+  {n:"Sulawesi Barat",lat:-2.844137,lng:119.232078,utc:8},{n:"Sulawesi Selatan",lat:-3.668799,lng:119.974053,utc:8},
+  {n:"Sulawesi Tenggara",lat:-4.14491,lng:122.174605,utc:8},{n:"Bali",lat:-8.340539,lng:115.091951,utc:8},
+  {n:"Nusa Tenggara Barat",lat:-8.652933,lng:117.361648,utc:8},{n:"Nusa Tenggara Timur",lat:-8.657382,lng:121.079371,utc:8},
+  {n:"Maluku",lat:-3.238462,lng:130.145273,utc:9},{n:"Maluku Utara",lat:1.570999,lng:127.808769,utc:9},
+  {n:"Papua Barat",lat:-1.336115,lng:133.174716,utc:9},{n:"Papua",lat:-4.269928,lng:138.080353,utc:9},
+  {n:"Papua Tengah",lat:-3.908798,lng:136.406194,utc:9},{n:"Papua Pegunungan",lat:-4.015,lng:138.8167,utc:9},
+  {n:"Papua Selatan",lat:-6.0,lng:139.5,utc:9}
+];
+
+// ═══ PRAYER TIMES (Adhan.js + Kemenag RI) ═══
+function getPT(date,prov){
+  const coords=new adhan.Coordinates(prov.lat,prov.lng);
+  const p=adhan.CalculationMethod.Other();
+  p.fajrAngle=20; p.ishaAngle=18;
+  p.madhab=adhan.Madhab.Shafi;
+  p.rounding=adhan.Rounding.Nearest;
+  const pt=new adhan.PrayerTimes(coords,date,p);
+  const loc=d=>d?new Date(d.getTime()+prov.utc*3600000):null;
+  const fajrL=loc(pt.fajr);
+  return{imsak:fajrL?new Date(fajrL.getTime()-600000):null,fajr:loc(pt.fajr),sunrise:loc(pt.sunrise),dhuhr:loc(pt.dhuhr),asar:loc(pt.asr),maghrib:loc(pt.maghrib),isha:loc(pt.isha)};
+}
+function fmt(d){if(!d)return'--:--';return String(d.getUTCHours()).padStart(2,'0')+':'+String(d.getUTCMinutes()).padStart(2,'0');}
+function lm(d){return d?d.getUTCHours()*60+d.getUTCMinutes():0;}
+
+// ═══ AUDIO ENGINE — Web Audio API generative ambient ═══
+// Three modes: Oud & Maqam Rast | Malam Ramadan (bells+crickets) | Meditasi Sufi (harmonic drone)
+let AC=null,MG=null,RV=null,playing=false,oscs=[],timers=[],curMode=0;
+
+// Maqam scales (Hz, tonic D4=293.66)
+const MQ={
+  rast:  [293.66,330.00,370.00,392.00,440.00,466.16,523.25,587.33],
+  nahaw: [293.66,329.63,349.23,392.00,440.00,466.16,523.25,587.33],
+};
+
+const MODES=[{l:'🪘 Oud & Maqam'},{l:'🌙 Malam Ramadan'},{l:'🕌 Meditasi Sufi'}];
+
+// Synthesize reverb impulse response
+function mkRev(ctx,dur=3.0,dc=2.2){
+  const sr=ctx.sampleRate,len=Math.floor(sr*dur),buf=ctx.createBuffer(2,len,sr);
+  for(let c=0;c<2;c++){const d=buf.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,dc);}
+  const cv=ctx.createConvolver();cv.buffer=buf;return cv;
+}
+// Looped white noise buffer
+function mkNoise(ctx){
+  const len=ctx.sampleRate*2,buf=ctx.createBuffer(1,len,ctx.sampleRate),d=buf.getChannelData(0);
+  for(let i=0;i<len;i++)d[i]=Math.random()*2-1;
+  const s=ctx.createBufferSource();s.buffer=buf;s.loop=true;return s;
+}
+
+function initAC(){
+  if(AC)return;
+  AC=new(window.AudioContext||window.webkitAudioContext)();
+  MG=AC.createGain();MG.gain.value=0;
+  RV=mkRev(AC,3.2,2.4);
+  RV.connect(MG);MG.connect(AC.destination);
+}
+
+function stopAll(){
+  timers.forEach(t=>clearTimeout(t));timers=[];
+  oscs.forEach(o=>{try{o.stop(AC.currentTime+0.3);}catch(e){}});oscs=[];
+}
+
+function fadeTo(v,d=1.5){
+  if(!MG)return;
+  MG.gain.cancelScheduledValues(AC.currentTime);
+  MG.gain.setTargetAtTime(v,AC.currentTime,d/4);
+}
+
+// Karplus-Strong plucked string (oud/qanun texture)
+function pluck(freq,vol=0.07,decay=1.8,dest){
+  if(!AC)return;
+  dest=dest||MG;
+  const now=AC.currentTime,blen=Math.max(2,Math.floor(AC.sampleRate/freq));
+  const buf=AC.createBuffer(1,blen,AC.sampleRate),d=buf.getChannelData(0);
+  for(let i=0;i<blen;i++)d[i]=Math.random()*2-1;
+  const src=AC.createBufferSource();src.buffer=buf;src.loop=true;
+  const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=freq*3.5;
+  const env=AC.createGain();
+  env.gain.setValueAtTime(vol,now);
+  env.gain.exponentialRampToValueAtTime(0.0001,now+decay);
+  src.connect(lp);lp.connect(env);env.connect(dest);env.connect(RV);
+  src.start(now);src.stop(now+decay+0.15);
+}
+
+// Sustained oscillator with slow vibrato fade-in
+function pad(freq,vol,wave,vr,vd){
+  if(!AC)return;
+  const now=AC.currentTime,osc=AC.createOscillator(),g=AC.createGain();
+  osc.type=wave||'sine';osc.frequency.value=freq;
+  if(vr>0){const v=AC.createOscillator(),vg=AC.createGain();v.frequency.value=vr;vg.gain.value=freq*vd;v.connect(vg);vg.connect(osc.frequency);v.start(now);oscs.push(v);}
+  g.gain.setValueAtTime(0.001,now);g.gain.setTargetAtTime(vol,now,2.5);
+  osc.connect(g);g.connect(MG);g.connect(RV);osc.start(now);oscs.push(osc);
+}
+
+// Wind noise
+function wind(vol=0.012){
+  if(!AC)return;
+  const now=AC.currentTime,ns=mkNoise(AC),bp=AC.createBiquadFilter(),lp=AC.createBiquadFilter(),g=AC.createGain();
+  bp.type='bandpass';bp.frequency.value=350;bp.Q.value=0.4;
+  lp.type='lowpass';lp.frequency.value=700;
+  g.gain.setValueAtTime(0.001,now);g.gain.setTargetAtTime(vol,now,3);
+  const tr=AC.createOscillator(),trg=AC.createGain();
+  tr.frequency.value=0.07;trg.gain.value=vol*0.5;
+  tr.connect(trg);trg.connect(g.gain);tr.start(now);oscs.push(tr,ns);
+  ns.connect(bp);bp.connect(lp);lp.connect(g);g.connect(RV);ns.start(now);
+}
+
+// MODE 0: Oud & Maqam Rast
+function startOud(){
+  [[73.42,.020,'sawtooth',.5,.004],[146.83,.015,'sawtooth',.35,.003],
+   [220.00,.009,'triangle',.28,.002],[293.66,.006,'sine',0,0],[440.00,.003,'sine',.2,.001]].forEach(a=>pad(...a));
+  wind(0.008);
+  const sc=MQ.rast;
+  const phrases=[[0,2,4,3,2,0,-1,1,2,4,5,4,2,0,-1,-1,4,5,7,5,4,2,0,-1],[2,4,5,4,2,-1,0,2,3,2,0,-1,5,4,3,2,0,-1,-1],[0,-1,4,5,-1,3,2,0,-1,-1,7,5,4,2,1,0,-1]];
+  let pi=0,ni=0;
+  function note(){
+    if(!playing)return;
+    const ph=phrases[pi%phrases.length],si=ph[ni%ph.length];ni++;
+    if(ni>=ph.length){ni=0;pi++;}
+    if(si>=0){const oct=Math.random()<.12?.5:Math.random()<.08?2:1;pluck(sc[si]*oct,.055+Math.random()*.035,1.3+Math.random()*.9);}
+    timers.push(setTimeout(note,si<0?550+Math.random()*750:300+Math.random()*600));
+  }
+  timers.push(setTimeout(note,1000));
+}
+
+// MODE 1: Malam Ramadan — bells + crickets
+function startNight(){
+  [[146.83,.016,'sine',.18,.003],[174.61,.012,'triangle',.22,.004],
+   [220.00,.010,'sine',.15,.002],[293.66,.007,'triangle',.12,.002],[110.0,.018,'sine',.08,.001]].forEach(a=>pad(...a));
+  wind(0.015);
+  const sc=MQ.nahaw;
+  function bell(){
+    if(!playing)return;
+    const now=AC.currentTime,idx=Math.floor(Math.random()<.6?Math.random()*4:Math.random()*sc.length);
+    const freq=sc[idx]*(Math.random()<.22?2:1),vol=.032+Math.random()*.04,dec=2.2+Math.random()*2.8;
+    const o1=AC.createOscillator(),e1=AC.createGain(),o2=AC.createOscillator(),e2=AC.createGain();
+    o1.type='sine';o1.frequency.value=freq;e1.gain.setValueAtTime(vol,now);e1.gain.exponentialRampToValueAtTime(.0001,now+dec);
+    o2.type='sine';o2.frequency.value=freq*2.756;e2.gain.setValueAtTime(vol*.28,now);e2.gain.exponentialRampToValueAtTime(.0001,now+dec*.65);
+    o1.connect(e1);o2.connect(e2);e1.connect(RV);e2.connect(RV);
+    o1.start(now);o1.stop(now+dec+.1);o2.start(now);o2.stop(now+dec*.7);
+    timers.push(setTimeout(bell,1000+Math.random()*2400));
+  }
+  timers.push(setTimeout(bell,700));
+  function chirp(){
+    if(!playing)return;
+    if(Math.random()<.45){
+      const now=AC.currentTime,f=3200+Math.random()*900,o=AC.createOscillator(),g=AC.createGain();
+      o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.007,now);g.gain.exponentialRampToValueAtTime(.0001,now+.08);
+      o.connect(g);g.connect(MG);o.start(now);o.stop(now+.1);
+    }
+    timers.push(setTimeout(chirp,350+Math.random()*1100));
+  }
+  timers.push(setTimeout(chirp,2200));
+}
+
+// MODE 2: Meditasi Sufi — harmonic drone + breath modulation
+function startSufi(){
+  const f0=146.83;
+  [[.5,.016,'sine',.06,.001],[1,.026,'sine',.12,.002],[2,.015,'sine',.09,.0015],
+   [3,.009,'triangle',.07,.001],[4,.005,'sine',.05,.0008],[6,.003,'sine',0,0]].forEach(([r,v,w,vr,vd])=>pad(f0*r,v,w,vr,vd));
+  const bl=AC.createOscillator(),blg=AC.createGain();
+  bl.frequency.value=0.038;blg.gain.value=0.2;bl.connect(blg);blg.connect(MG.gain);bl.start(AC.currentTime);oscs.push(bl);
+  wind(0.006);
+  const sc=[f0,f0*1.5,f0*2,f0*2.667,f0*3,f0*4];
+  function tone(){
+    if(!playing)return;
+    const now=AC.currentTime,freq=sc[Math.floor(Math.random()*sc.length)],dur=4.5+Math.random()*6;
+    const o=AC.createOscillator(),g=AC.createGain();
+    o.type='triangle';o.frequency.value=freq;
+    g.gain.setValueAtTime(.001,now);g.gain.linearRampToValueAtTime(.05,now+2);g.gain.linearRampToValueAtTime(.001,now+dur);
+    o.connect(g);g.connect(RV);g.connect(MG);o.start(now);o.stop(now+dur+.2);
+    timers.push(setTimeout(tone,(dur*1000*.65)+Math.random()*2800));
+  }
+  timers.push(setTimeout(tone,1800));
+}
+
+function startMode(m){stopAll();if(!playing)return;if(m===0)startOud();else if(m===1)startNight();else startSufi();}
+
+function toggleAudio(){
+  initAC();if(AC.state==='suspended')AC.resume();
+  if(!playing){
+    playing=true;fadeTo(0.42,2.0);startMode(curMode);
+    document.getElementById('abtn').textContent='⏹ Hentikan';
+    document.getElementById('abtn').classList.add('on');
+    document.getElementById('aind').classList.add('on');
+  } else {
+    playing=false;fadeTo(0,1.4);setTimeout(()=>stopAll(),1500);
+    document.getElementById('abtn').textContent='▶ Putar';
+    document.getElementById('abtn').classList.remove('on');
+    document.getElementById('aind').classList.remove('on');
+  }
+}
+function setVol(v){if(!MG||!AC)return;MG.gain.setTargetAtTime((v/100)*.72,AC.currentTime,.2);}
+function selMode(i){
+  curMode=i;document.querySelectorAll('.sp').forEach((p,j)=>p.classList.toggle('on',j===i));
+  if(playing){fadeTo(.05,.5);setTimeout(()=>{startMode(i);fadeTo(.42,1.4);},650);}
+}
+function buildAudioUI(){
+  const w=document.getElementById('spills');
+  MODES.forEach((m,i)=>{const b=document.createElement('button');b.className='sp'+(i===0?' on':'');b.textContent=m.l;b.onclick=()=>selMode(i);w.appendChild(b);});
+}
+
+// ═══ TASBIH ═══
+const DZKR=[
+  {l:'Subhanallah',a:'\u0633\u064f\u0628\u0652\u062d\u064e\u0627\u0646\u064e \u0627\u0644\u0644\u0651\u064e\u0647\u0650',m:'Maha Suci Allah',max:33},
+  {l:'Alhamdulillah',a:'\u0627\u0644\u0652\u062d\u064e\u0645\u0652\u062f\u064f \u0644\u0650\u0644\u0644\u0651\u064e\u0647\u0650',m:'Segala Puji bagi Allah',max:33},
+  {l:'Allahu Akbar',a:'\u0627\u0644\u0644\u0651\u064e\u0647\u064f \u0623\u064e\u0643\u0652\u0628\u064e\u0631\u064f',m:'Allah Maha Besar',max:33},
+  {l:'La Ilaha Illallah',a:'\u0644\u064e\u0627 \u0625\u0650\u0644\u064e\u0647\u064e \u0625\u0650\u0644\u0651\u064e\u0627 \u0627\u0644\u0644\u0651\u064e\u0647\u064f',m:'Tiada Tuhan selain Allah',max:33},
+  {l:'Astaghfirullah',a:'\u0623\u064e\u0633\u0652\u062a\u064e\u063a\u0652\u0641\u0650\u0631\u064f \u0627\u0644\u0644\u0651\u064e\u0647\u064e',m:'Aku memohon ampun kepada Allah',max:33},
+  {l:'Sholawat',a:'\u0627\u0644\u0644\u0651\u064e\u0647\u064f\u0645\u0651\u064e \u0635\u064e\u0644\u0651\u0650 \u0639\u064e\u0644\u064e\u0649 \u0645\u064f\u062d\u064e\u0645\u0651\u064e\u062f\u064d',m:'Sholawat Nabi Muhammad SAW',max:33},
+];
+let ts={i:0,c:0,r:1,tot:0};
+function bldBeads(){
+  const w=document.getElementById('bw');w.innerHTML='';
+  for(let i=0;i<DZKR[ts.i].max;i++){const b=document.createElement('div');b.className='bd'+(i>0&&(i+1)%11===0?' mk':'');if(i<ts.c)b.classList.add('lit');w.appendChild(b);}
+}
+function renderTsel(){
+  const w=document.getElementById('tsel');w.innerHTML='';
+  DZKR.forEach((d,i)=>{const b=document.createElement('button');b.className='tp'+(i===ts.i?' on':'');b.textContent=d.l;b.onclick=()=>{ts={i,c:0,r:1,tot:0};renderT();};w.appendChild(b);});
+}
+function renderT(){
+  const d=DZKR[ts.i];
+  document.getElementById('ta').textContent=d.a;document.getElementById('tm').textContent=d.m;
+  document.getElementById('tc').textContent=ts.c;document.getElementById('tr').textContent=ts.r;document.getElementById('tt').textContent=ts.tot;
+  renderTsel();bldBeads();
+}
+function tTap(){
+  ts.c++;ts.tot++;
+  if(ts.c>DZKR[ts.i].max){ts.c=1;ts.r++;toast('\uD83C\uDF19 Putaran '+ts.r+' dimulai');}
+  const el=document.getElementById('tc');el.textContent=ts.c;el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop');
+  document.getElementById('tr').textContent=ts.r;document.getElementById('tt').textContent=ts.tot;
+  bldBeads();
+  if(AC&&playing)pluck(880,.04,.28,MG);
+}
+function tReset(){ts.c=0;ts.r=1;renderT();}
+function tResetAll(){ts={i:ts.i,c:0,r:1,tot:0};renderT();}
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&document.getElementById('tab-tasbih').classList.contains('on')){e.preventDefault();tTap();}});
+
+// ═══ APP ═══
+let curProv=null,cdInt=null;
+const DY=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+const MN=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+
+function init(){
+  buildAudioUI();
+  const sel=document.getElementById('ps');
+  PROVS.forEach(p=>{const o=document.createElement('option');o.value=p.n;o.textContent=p.n;sel.appendChild(o);});
+  startClock();renderEid();renderT();
+}
+function startClock(){
+  function tick(){const n=new Date();document.getElementById('ctm').textContent=n.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit',second:'2-digit'});document.getElementById('cdt').textContent=`${DY[n.getDay()]}, ${n.getDate()} ${MN[n.getMonth()]} ${n.getFullYear()}`;}
+  tick();setInterval(tick,1000);
+}
+function onProv(){
+  const nm=document.getElementById('ps').value;if(!nm)return;
+  curProv=PROVS.find(p=>p.n===nm);if(curProv)renderAll();
+}
+function showTab(id,btn){
+  document.querySelectorAll('.tab').forEach(e=>e.classList.remove('on'));
+  document.querySelectorAll('.tb').forEach(e=>e.classList.remove('on'));
+  document.getElementById('tab-'+id).classList.add('on');btn.classList.add('on');
+  if(id==='tasbih')renderT();
+}
+function renderAll(){
+  const p=curProv,today=new Date(),t=getPT(today,p);
+  document.getElementById('main').style.display='block';
+  document.getElementById('itm').textContent=fmt(t.maghrib);
+  document.getElementById('itn').textContent='Buka puasa di '+p.n;
+  document.getElementById('stm').textContent=fmt(t.imsak);
+  renderPrayers(t);
+  if(cdInt)clearInterval(cdInt);
+  updateCD(t,p);cdInt=setInterval(()=>{updateCD(getPT(new Date(),p),p);},1000);
+  renderProg();renderEid();
+}
+function renderPrayers(t){
+  const rows=[
+    {id:'imsak',nm:'Imsak',ar:'\u0625\u0645\u0633\u0627\u0643',tm:t.imsak,no:'10 mnt sebelum Subuh'},
+    {id:'fajr',nm:'Subuh',ar:'\u0627\u0644\u0641\u062c\u0631',tm:t.fajr,no:'Sholat Subuh'},
+    {id:'sunrise',nm:'Terbit',ar:'\u0627\u0644\u0634\u0631\u0648\u0642',tm:t.sunrise,no:'Matahari terbit'},
+    {id:'dhuhr',nm:'Dzuhur',ar:'\u0627\u0644\u0638\u0647\u0631',tm:t.dhuhr,no:'Sholat Dzuhur'},
+    {id:'asar',nm:'Asar',ar:'\u0627\u0644\u0639\u0635\u0631',tm:t.asar,no:'Sholat Asar'},
+    {id:'maghrib',nm:'Maghrib',ar:'\u0627\u0644\u0645\u063a\u0631\u0628',tm:t.maghrib,no:'Buka Puasa'},
+    {id:'isha',nm:"Isya'",ar:'\u0627\u0644\u0639\u0634\u0627\u0621',tm:t.isha,no:"Sholat Isya'"},
+  ];
+  const nm=new Date().getHours()*60+new Date().getMinutes();
+  let active=null;
+  for(let i=0;i<rows.length-1;i++){if(nm>=lm(rows[i].tm)&&nm<lm(rows[i+1].tm)){active=rows[i].id;break;}}
+  const tbody=document.getElementById('ptb');tbody.innerHTML='';
+  rows.forEach(r=>{
+    const tr=document.createElement('tr');if(r.id===active)tr.classList.add('ar');
+    tr.innerHTML=`<td><span class="pn">${r.nm}${r.id===active?'<span class="abg">Sekarang</span>':''}</span><br><span class="par">${r.ar}</span></td><td style="color:var(--dm);font-size:.76rem">${r.no}</td><td class="ptm">${fmt(r.tm)}</td>`;
+    tbody.appendChild(tr);
+  });
+}
+function updateCD(t,p){
+  const now=new Date(),nm=now.getHours()*60+now.getMinutes()+now.getSeconds()/60,mg=lm(t.maghrib);
+  if(nm<mg){
+    const ds=Math.max(0,Math.round((mg-nm)*60)),h=Math.floor(ds/3600),m=Math.floor((ds%3600)/60),s=ds%60;
+    document.getElementById('cdl').textContent='Menuju Buka Puasa';document.getElementById('cde').textContent='Maghrib / Iftar';
+    document.getElementById('cdt2').textContent=`${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  } else {
+    const tom=new Date();tom.setDate(tom.getDate()+1);
+    const nt=getPT(tom,p),ni=lm(nt.imsak),sm=(24*60-now.getHours()*60-now.getMinutes())*60-now.getSeconds()+ni*60;
+    const h=Math.floor(sm/3600),m=Math.floor((sm%3600)/60),s=Math.floor(sm%60);
+    document.getElementById('cdl').textContent='Menuju Imsak Besok';document.getElementById('cde').textContent='Sahur berakhir';
+    document.getElementById('cdt2').textContent=`${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  }
+}
+function renderProg(){
+  const start=new Date(2026,1,18),today=new Date();today.setHours(0,0,0,0);
+  const total=30,days=Math.max(0,Math.min(total,Math.floor((today-start)/86400000)+1)),pct=Math.round((days/total)*100);
+  document.getElementById('pgd').style.display='block';
+  document.getElementById('pday').textContent='Hari ke-'+days;
+  document.getElementById('pbf').style.width=pct+'%';
+  document.getElementById('ppct').textContent=pct+'%';
+}
+function renderEid(){
+  const eid=new Date(2026,2,20),today=new Date();today.setHours(0,0,0,0);
+  const diff=Math.ceil((eid-today)/86400000);
+  document.getElementById('eg').innerHTML=`<div><div class="el">Idul Fitri 1447 H</div><div class="ev">${DY[eid.getDay()]},<br>${eid.getDate()} ${MN[eid.getMonth()]} 2026</div><div class="es">Perkiraan (menunggu rukyat)</div></div><div><div class="el">Sisa Hari Puasa</div><div class="ev">${diff>0?diff+' Hari':diff===0?'Hari Ini! 🎉':'Sudah berlalu'}</div><div class="es">Menuju Hari Kemenangan</div></div><div><div class="el">Konjungsi Bulan</div><div class="ev">19 Maret 2026</div><div class="es">Dasar hisab astronomis</div></div><div><div class="el">Metode Penetapan</div><div class="ev">Rukyat Hilal</div><div class="es">Sidang Isbat Kemenag RI</div></div>`;
+  const b=document.getElementById('ecd'),l=document.getElementById('ecl');
+  if(diff>0){b.textContent=diff+' Hari Lagi';l.textContent='Menuju Idul Fitri 1447 H';}
+  else if(diff===0){b.textContent='\uD83C\uDF19 Selamat Idul Fitri! \uD83C\uDF19';l.textContent='Minal Aidin Wal Faizin';}
+  else{b.textContent='Ramadan Telah Berlalu';l.textContent='Sampai jumpa Ramadan berikutnya';}
+}
+function cpCard(btn,txt){navigator.clipboard.writeText(txt).then(()=>{const o=btn.textContent;btn.textContent='\u2713';setTimeout(()=>btn.textContent=o,2000);toast('Ucapan berhasil disalin! \uD83C\uDF19');}).catch(()=>toast('Gagal menyalin.'));}
+function cpCust(){const txt=document.getElementById('custG').value;if(!txt.trim()){toast('Tulis ucapan terlebih dahulu.');return;}navigator.clipboard.writeText(txt).then(()=>toast('Ucapan berhasil disalin! \uD83C\uDF19')).catch(()=>toast('Gagal menyalin.'));}
+function cp(txt){navigator.clipboard.writeText(txt).then(()=>toast('Teks berhasil disalin! \u2713')).catch(()=>toast('Gagal menyalin.'));}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500);}
+
+init();
+</script>
+</body>
+</html>
